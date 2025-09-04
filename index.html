@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pencegahan Kecelakaan Kerja Industri Indonesia </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background: linear-gradient(to bottom, #c0340d 0%, #cf8907 50%, #e78504 100%);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #2d86eb 0%, #d14f0a 50%, #ff0000 100%);
+            position: relative;
+            overflow: hidden;
+            animation: flag-wave 10s ease-in-out infinite;
+        }
+        
+        @keyframes flag-wave {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card-red {
+            background: linear-gradient(135deg, #e06b04 0%, #ffcccc 50%, #ffffff 100%);
+            border: 2px solid #0038bc;
+            transition: all 0.3s ease;
+        }
+        
+        .card-red:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(255, 0, 0, 0.2);
+        }
+
+        .text-red-main {
+            color: #1405e8;
+        }
+        
+        .text-white-main {
+            color: #ffffff;
+        }
+
+        .card-microwave {
+            position: relative;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .card-microwave::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(21, 84, 219, 0.1) 180deg, transparent 360deg);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .card-microwave:hover::before {
+            opacity: 1;
+        }
+
+        .stagger-fade-in {
+            opacity: 0;
+            animation: staggerFadeIn 0.6s ease forwards;
+        }
+        
+        @keyframes staggerFadeIn {
+            to { opacity: 1; }
+        }
+
+        .animated-counter {
+            background: linear-gradient(45deg, #3095e8, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbow-text 3s ease-in-out infinite;
+        }
+        
+        @keyframes rainbow-text {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .floating-icon {
+            animation: floating-icon 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating-icon {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .glow-on-hover:hover {
+            box-shadow: 0 0 20px rgba(30, 43, 190, 0.4), 0 0 40px rgba(22, 130, 212, 0.2);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .image-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .image-hover:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        .progress-bar {
+            animation: progressFill 2s ease forwards;
+        }
+        
+        @keyframes progressFill {
+            from { width: 0%; }
+            to { width: var(--progress); }
+        }
+
+        .section-red {
+            background: linear-gradient(135deg, #126acf 0%, #1d1284 100%);
+        }
+        
+        .section-white {
+            background: linear-gradient(135deg, #0b81c1 0%, #c11212 100%);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-red-50 to-white">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <i class="fas fa-shield-alt text-red-600 text-3xl mr-3 floating-icon"></i>
+                    <span class="text-2xl font-bold text-red-600">Kelompok 7</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-red-600 font-medium">Beranda</a>
+                    <a href="#faktor" class="nav-link text-gray-700 hover:text-red-600 font-medium">Faktor Kecelakaan</a>
+                    <a href="#pencegahan" class="nav-link text-gray-700 hover:text-red-600 font-medium">Pencegahan</a>
+                    <a href="#data" class="nav-link text-gray-700 hover:text-red-600 font-medium">Data</a>
+                    <a href="#tips" class="nav-link text-gray-700 hover:text-red-600 font-medium">Tips</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section min-h-screen flex items-center justify-center relative">
+        <div class="absolute inset-0">
+            <div class="absolute top-20 left-10 w-16 h-16 bg-white/20 rounded-full animate-pulse"></div>
+            <div class="absolute top-40 right-20 w-12 h-12 bg-red-200/20 rounded-full animate-pulse"></div>
+            <div class="absolute bottom-40 left-20 w-20 h-20 bg-white/20 rounded-full animate-pulse"></div>
+            <div class="absolute bottom-20 right-10 w-14 h-14 bg-red-200/20 rounded-full animate-pulse"></div>
+        </div>
+        
+        <div class="text-center z-10 max-w-5xl px-4">
+            <i class="fas fa-flag text-6xl text-white mb-6 floating-icon"></i>
+            <h1 class="text-5xl md:text-8xl font-bold text-white mb-6">
+                Pencegahan Kecelakaan Kerja Di Industri Indonesia
+            </h1>
+            <h2 class="text-2xl md:text-3xl text-white mb-8">
+                KELOMPOK 7
+            </h2>
+            <p class="text-lg md:text-xl text-white mb-12 max-w-3xl mx-auto font-light">
+                Membentuk budaya keselamatan pekerja Indonesia.
+            </p>
+                 <!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Galeri Foto – FAUZI | RISKA | GITA | RUGIYA</title>
+  <style>
+    /* =============================
+       PANDUAN PENGGUNAAN GAMBAR
+       1) Buat folder: /img
+       2) Simpan foto-foto Anda, contoh nama:
+          - img/fauzi-1.jpg, img/fauzi-2.jpg
+          - img/riska-1.jpg, img/riska-2.jpg
+          - img/gita-1.jpg,  img/gita-2.jpg
+          - img/rugiya-1.jpg, img/rugiya-2.jpg
+       3) Ganti src=<...> pada <img> sesuai nama file Anda.
+       4) Anda bisa menambah/mengurangi <figure> di .slideshow; jangan lupa sesuaikan durasi/urutan.
+       ============================= */
+
+    :root{
+      --bg1:#0f172a; /* slate-900 */
+      --bg2:#020617; /* slate-950 */
+      --accent:#38bdf8; /* sky-400 */
+      --text:#050505; /* gray-200 */
+      --muted:#427dcf; /* slate-400 */
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text);
+      background: radial-gradient(1200px 700px at 20% 10%, #0b1224 0%, var(--bg2) 60%),
+                  radial-gradient(900px 600px at 80% 90%, #0a1b2e 0%, var(--bg1) 60%);
+      overflow-x:hidden;
+    }
+
+    header{
+      padding:24px 20px 8px;
+      text-align:center;
+    }
+    h1{
+      margin:0 0 6px;
+      font-size:clamp(22px,3.5vw,40px);
+      letter-spacing:0.5px;
+    }
+    .sub{color:var(--muted);font-size:clamp(12px,2.2vw,16px)}
+
+    /* ====== Slideshow crossfade (CSS-only) ====== */
+    .slideshow{
+      position:relative;
+      width:min(1000px,92vw);
+      height:clamp(220px,48vw,420px);
+      margin:26px auto 10px;
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow: 0 20px 70px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.04);
+      background: linear-gradient(135deg, rgba(56,189,248,.06), rgba(2,6,23,.6));
+    }
+
+    .slideshow figure{
+      position:absolute; inset:0;
+      margin:0;
+      opacity:0; 
+      animation: fade 28s infinite;
+      transform: scale(1.02);
+    }
+
+    /* Atur urutan tampil (delay bertingkat) */
+    .slideshow figure:nth-child(1){animation-delay:0s}
+    .slideshow figure:nth-child(2){animation-delay:7s}
+    .slideshow figure:nth-child(3){animation-delay:14s}
+    .slideshow figure:nth-child(4){animation-delay:21s}
+
+    @keyframes fade{
+      0%{opacity:0}
+      3%{opacity:1}
+      25%{opacity:1}
+      28%{opacity:0}
+      100%{opacity:0}
+    }
+
+    .slideshow img{
+      width:100%; height:100%; object-fit:cover; display:block;
+      filter:saturate(1.05) contrast(1.02);
+      transform:scale(1.05);
+    }
+
+    .badge{
+      position:absolute; left:16px; bottom:14px;
+      padding:8px 12px; border-radius:999px;
+      background: rgba(2,6,23,.65);
+      backdrop-filter: blur(6px);
+      border:1px solid rgba(56,189,248,.35);
+      font-size:14px; letter-spacing:.3px;
+      display:flex; gap:8px; align-items:center;
+    }
+    .dot{width:8px;height:8px;border-radius:999px;background:var(--accent); box-shadow:0 0 14px var(--accent)}
+
+    .caption{
+      position:absolute; right:16px; bottom:14px;
+      background: rgba(2,6,23,.65);
+      border:1px solid rgba(148,163,184,.35);
+      padding:8px 12px; border-radius:12px; font-size:14px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* ====== Kartu (galeri) dengan animasi hover ====== */
+    .grid{
+      width:min(1100px,94vw);
+      margin:26px auto 60px;
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap:18px;
+    }
+
+    .card{
+      position:relative; overflow:hidden; border-radius:18px;
+      background:linear-gradient(180deg, rgba(5, 99, 186, 0.06), rgba(13, 17, 198, 0.02));
+      border:1px solid rgba(10, 60, 185, 0.08);
+      box-shadow: 0 10px 40px rgba(0,0,0,.35);
+      transform: translateY(0) scale(1);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+    .card:hover{
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 18px 60px rgba(0,0,0,.45);
+    }
+
+    .card img{width:100%; height:260px; object-fit:cover; display:block}
+
+    .info{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 14px;
+    }
+    .name{font-weight:600; letter-spacing:.3px}
+    .tag{
+      font-size:12px; color:var(--muted); padding:6px 10px; border-radius:999px;
+      border:1px solid rgba(148,163,184,.35);
+      background:rgba(2,6,23,.5); backdrop-filter: blur(6px);
+    }
+
+    /* ====== Ornamen animasi halus di background ====== */
+    .orbs{
+      pointer-events:none; position:fixed; inset:0; overflow:hidden; z-index:-1;
+    }
+    .orb{
+      position:absolute; border-radius:999px; filter: blur(40px); opacity:.35;
+      animation: float 18s ease-in-out infinite;
+      will-change: transform;
+    }
+    .orb.o1{ width:280px; height:280px; left:-60px; top:10vh; background: #38bdf8; }
+    .orb.o2{ width:220px; height:220px; right:-40px; top:40vh; background: #082fda; animation-delay: -6s }
+    .orb.o3{ width:240px; height:240px; left:40vw; bottom:-60px; background: #071bd3; animation-delay: -12s }
+    @keyframes float{ 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-26px) } }
+
+    footer{ text-align:center; color:var(--muted); font-size:12px; padding:12px 0 26px; }
+    a{ color:var(--accent); text-decoration:none }
+    a:hover{ text-decoration:underline }
+  </style>
+</head>
+<body>
+  <div class="orbs">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+  </div>
+
+  <header>
+    <h1> Fauzi Hidayat, 
+         Marisna Tandi, 
+         Riska Amalia, 
+         Rugiya Rengen</h1>
+  </header>
+
+   
+
+  <!-- ====== GRID KARTU (GALERI STATIS DENGAN HOVER) ====== -->
+  <section class="grid" aria-label="Galeri foto">
+    <article class="card">
+      <img src="img/img 1.jpg" alt="FAUZI" />
+      <div class="info">
+        <div class="name">FAUZI</div>
+        <div class="tag"></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="img/img 2.jpg" alt="RISKA" />
+      <div class="info">
+        <div class="name">RISKA</div>
+        <div class="tag"></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="img/img3.jpg" alt="GITA" />
+      <div class="info">
+        <div class="name">GITA</div>
+        <div class="tag"></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="img/img4.jpg" alt="RUGIYA" />
+      <div class="info">
+        <div class="name">RUGIYA</div>
+        <div class="tag"></div>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+   
+</body>
+</html>
+
+            <div class="flex flex-col md:flex-row gap-6 justify-center">
+                <button onclick="scrollToSection('faktor')" class="bg-white text-red-600 px-10 py-4 rounded-full font-bold text-lg hover:bg-red-50 transition-all duration-300 transform hover:scale-105 shadow-2xl">
+                    <i class="fas fa-exclamation-triangle mr-3"></i>Faktor Kecelakaan
+                </button>
+                <button onclick="scrollToSection('pencegahan')" class="bg-transparent border-2 border-white text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-red-600 transition-all duration-300 transform hover:scale-105">
+                    <i class="fas fa-shield-alt mr-3"></i>Cara Pencegahan
+                </button>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <div class="w-12 h-20 border-2 border-white rounded-full flex justify-center">
+                <div class="w-1 h-4 bg-white rounded-full mt-4 animate-pulse"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Sections -->
+    <section id="faktor" class="py-20 px-4 section-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold text-red-600 mb-6">Faktor Penyebab Kecelakaan</h2>
+                <p class="text-xl text-gray-700 max-w-4xl mx-auto staggered-fade-in" style="animation-delay: 0.2s;">
+                    Pemahaman faktor penyebab sebagai langkah pertama pencegahan efektif di lingkungan kerja Indonesia.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Faktor Manusia -->
+                <div class="card-red card-microwave p-6 rounded-2xl shadow-xl text-center staggered-fade-in">
+                    <img src="https://placehold.co/400x300/ff0000/ffffff?text=Faktor+Manusia" alt="Ilustrasi pekerja dengan kelelahan dan kesalahan manusia sebagai penyebab utama kecelakaan kerja di Indonesia" class="w-full h-32 object-cover rounded-lg mb-4 image-hover" />
+                    <h3 class="text-xl font-semibold mb-2 text-red-600">Faktor Manusia</h3>
+                    <div class="text-4xl font-bold text-red-600 mb-2">80%</div>
+                    <p class="text-sm mb-4">Penyebab terbesar kecelakaan kerja</p>
+                    <ul class="text-sm space-y-1 text-left">
+                        <li>• Kurang Konsentrasi: 45%</li>
+                        <li>• Training Minimal: 20%</li>
+                        <li>• Fatigue & Stress: 15%</li>
+                    </ul>
+                    <div class="mt-4 p-2 bg-white rounded">
+                        <p class="text-xs text-red-600">Training rutin & istirahat cukup</p>
+                    </div>
+                </div>
+
+                <!-- Faktor Teknologi -->
+                <div class="card-red card-microwave p-6 rounded-2xl shadow-xl text-center staggered-fade-in" style="animation-delay: 0.1s;">
+                    <img src="https://placehold.co/400x300/ff0000/ffffff?text=Faktor+Teknologi" alt="Ilustrasi mesin rusak dan peralatan teknologi yang menyebabkan kecelakaan di pabrik Indonesia" class="w-full h-32 object-cover rounded-lg mb-4 image-hover" />
+                    <h3 class="text-xl font-semibold mb-2 text-red-600">Faktor Teknologi</h3>
+                    <div class="text-4xl font-bold text-red-600 mb-2">20%</div>
+                    <p class="text-sm mb-4">Mesin dan peralatan sebagai risiko</p>
+                    <ul class="text-sm space-y-1 text-left">
+                        <li>• Maintenance Buruk: 8%</li>
+                        <li>• Mesin Kuno: 7%</li>
+                        <li>• Software Error: 5%</li>
+                    </ul>
+                    <div class="mt-4 p-2 bg-white rounded">
+                        <p class="text-xs text-red-600">Pemeliharaan rutin & modernisasi</p>
+                    </div>
+                </div>
+
+                <!-- Faktor Lingkungan -->
+                <div class="card-red card-microwave p-6 rounded-2xl shadow-xl text-center staggered-fade-in" style="animation-delay: 0.2s;">
+                    <img src="https://placehold.co/400x300/ff0000/ffffff?text=Faktor+Lingkungan" alt="Ilustrasi iklim tropis Indonesia dengan panas dan kelembaban yang menyebabkan masalah kesehatan pekerja" class="w-full h-32 object-cover rounded-lg mb-4 image-hover" />
+                    <h3 class="text-xl font-semibold mb-2 text-red-600">Faktor Lingkungan</h3>
+                    <div class="text-4xl font-bold text-red-600 mb-2">30%</div>
+                    <p class="text-sm mb-4">Kondisi kerja yang tidak optimal</p>
+                    <ul class="text-sm space-y-1 text-left">
+                        <li>• Suhu & Kelembaban: 12%</li>
+                        <li>• Ventilasi Buruk: 10%</li>
+                        <li>• Pencahayaan Tak Cukup: 8%</li>
+                    </ul>
+                    <div class="mt-4 p-2 bg-white rounded">
+                        <p class="text-xs text-red-600">Sistem HVAC & pencahayaan modern</p>
+                    </div>
+                </div>
+
+                <!-- Faktor Manajemen -->
+                <div class="card-red card-microwave p-6 rounded-2xl shadow-xl text-center staggered-fade-in" style="animation-delay: 0.3s;">
+                    <img src="https://placehold.co/400x300/ff0000/ffffff?text=Faktor+Manajemen" alt="Ilustrasi manajemen perusahaan yang belum optimal dalam sistem K3 di industri Indonesia" class="w-full h-32 object-cover rounded-lg mb-4 image-hover" />
+                    <h3 class="text-xl font-semibold mb-2 text-red-600">Faktor Manajemen</h3>
+                    <div class="text-4xl font-bold text-red-600 mb-2">15%</div>
+                    <p class="text-sm mb-4">Sistem pengelolaan yang lemah</p>
+                    <ul class="text-sm space-y-1 text-left">
+                        <li>• SMK3 Belum Optimal: 5%</li>
+                        <li>• Training Kurang: 4%</li>
+                        <li>• Budaya Safety Lemah: 6%</li>
+                    </ul>
+                    <div class="mt-4 p-2 bg-white rounded">
+                        <p class="text-xs text-red-600">Implementasi SMK3 & budaya keselamatan</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Insights -->
+            <div class="mt-16 bg-white p-8 rounded-2xl shadow-xl">
+                <h3 class="text-2xl font-bold mb-6 text-red-600"><i class="fas fa-lightbulb mr-3"></i>Wawasan Utama</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="p-4 bg-red-50 rounded-lg">
+                        <p class="text-red-700">• Human factors berkontribusi 80% pada kecelakaan</p>
+                        <p class="text-red-700">• Environmental factors signifikan untuk 30%</p>
+                    </div>
+                    <div class="p-4 bg-red-50 rounded-lg">
+                        <p class="text-red-700">• Manufaktur: 42% kasus kecelakaan</p>
+                        <p class="text-red-700">• Konstruksi: 28% kasus terbanyak</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pencegahan Section -->
+    <section id="pencegahan" class="py-20 px-4 section-red">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold text-white mb-6">Strategi Pencegahan</h2>
+                <p class="text-xl text-white max-w-4xl mx-auto staggered-fade-in" style="animation-delay: 0.2s;">
+                    Langkah-langkah praktis pencegahan kecelakaan kerja dengan pendekatan komprehensif.
+                </p>
+            </div>
+
+            <!-- Strategies -->
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="card-microwave bg-white p-6 rounded-2xl shadow-xl staggered-fade-in">
+                    <img src="https://placehold.co/600x400/ff0000/ffffff?text=Training+Program" alt="Program pelatihan keselamatan kerja intensif dengan instruktur dan materi komprehensif di Indonesia" class="w-full h-32 object-cover rounded-lg mb-4 image-hover" />
+                    <h3 class="text-xl font-semibold mb-4 text-red-600">Pelatihan & Edukasi</h3>
+                    <ul class="space-y-2 text-sm text-gray-700">
+                        <li>• Training dasar K3 (4 jam)</li>
+                        <li>• Training spesialis (8 jam)</li>
+                        <li>• Refreshment training (2 jam)</li>
+                        <li>• Training online untuk WPAB</li>
+                    </ul>
+                    <div class="mt-4 p-3 bg-red-100 rounded">
+                        <p class="text-sm text-red-600 font-semibold">Mengurangi risiko hingga 40%</p>
+                    </div>
+                </div>
+
+                <div class="card-microwave bg-white p-6 rounded-2xl shadow-xl staggered-fade-in" style="animation-delay: 0.1s;">
+                    <img src="https://placehold.co/600x400/ff0000/ffffff?text=Equipment+Safeguards" alt="Pemasangan safety guards dan maintenance peralatan di pabrik manufaktur Indonesia" class="w-full h-32 object-cover rounded-lg mb-4 image-hover" />
+                    <h3 class="text-xl font-semibold mb-4 text-red-600">Pengecekan Peralatan</h3>
+                    <ul class="space-y-2 text-sm text-gray-700">
+                        <li>• Pemeriksaan harian peralatan</li>
+                        <li>• Pre-use checklist</li>
+                        <li>• Maintenance preventif terjadwal</li>
+                        <li>• Upgrade peralatan dengan safety</li>
+                    </ul>
+                    <div class="mt-4 p-3 bg-red-100 rounded">
+                        <p class="text-sm text-red-600 font-semibold">Mengurangi risiko hingga 45%</p>
+                    </div>
+                </div>
+
+                <div class="card-microwave bg-white p-6 rounded-2xl shadow-xl staggered-fade-in" style="animation-delay: 0.2s;">
+                    <img src="https://placehold.co/600x400/ff0000/ffffff?text=Environmental+Controls" alt="Sistem AC dan pencahayaan modern di lingkungan kerja tropis Indonesia untuk mencegah fatigue" class="w-full h-32 object-cover rounded-lg mb-4 image-hover" />
+                    <h3 class="text-xl font-semibold mb-4 text-red-600">Pengendalian Lingkungan</h3>
+                    <ul class="space-y-2 text-sm text-gray-700">
+                        <li>• Sistem HVAC untuk temperature</li>
+                        <li>• Pencahayaan natural + artificial</li>
+                        <li>• Kontrol noise dengan acoustic</li>
+                        <li>• Personal hearing protection</li>
+                    </ul>
+                    <div class="mt-4 p-3 bg-red-100 rounded">
+                        <p class="text-sm text-red-600 font-semibold">Mengurangi fatigue hingga 35%</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Industry-Specific Strategies -->
+            <div class="bg-white p-10 rounded-3xl shadow-2xl">
+                <h3 class="text-3xl font-bold mb-8 text-red-600 text-center">Strategi Khusus untuk Industri Utama</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    
+                    <!-- Manufacturing -->
+                    <div class="p-6 bg-gradient-to-br from-white to-red-50 rounded-xl">
+                        <img src="https://placehold.co/400x300/ff0000/ffffff?text=Manufacturing+Safety" alt="Fitur keselamatan khusus pabrik seperti guard mesin otomatis dan ergonomik workstation" class="w-full h-24 object-cover rounded mb-4 image-hover" />
+                        <h4 class="font-bold mb-3 text-red-600">Manufaktur</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li>• Perlindungan Mesin Otomatis</li>
+                            <li>• Stasiun Kerja Ergonomis</li>
+                            <li>• Program Rotasi Tugas</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Construction -->
+                    <div class="p-6 bg-gradient-to-br from-white to-red-50 rounded-xl">
+                        <img src="https://placehold.co/400x300/ff0000/ffffff?text=Construction+Safety" alt="Fitur keselamatan konstruksi seperti scaffolding bersertifikat dan monitor cuaca" class="w-full h-24 object-cover rounded mb-4 image-hover" />
+                        <h4 class="font-bold mb-3 text-red-600">Konstruksi</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li>• Perancang Yang bersertifikat</li>
+                            <li>• Program Pelatihan</li>
+                            <li>• Pemantauan Weather </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Mining -->
+                    <div class="p-6 bg-gradient-to-br from-white to-red-50 rounded-xl">
+                        <img src="https://placehold.co/400x300/ff0000/ffffff?text=Mining+Safety" alt="Fitur keselamatan pertambangan seperti detektor gas dan monitoring geoteknik" class="w-full h-24 object-cover rounded mb-4 image-hover" />
+                        <h4 class="font-bold mb-3 text-red-600">Pertambangan</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li>• Multi-gas detectors</li>
+                            <li>• Geotechnical monitoring</li>
+                            <li>• Dust suppression systems</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Section -->
+    <section id="data" class="py-20 px-4 section-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold text-red-600 mb-6">Data Kecelakaan Kerja Indonesia</h2>
+                <p class="text-xl text-gray-700 max-w-4xl mx-auto staggered-fade-in" style="animation-delay: 0.2s;">
+                    Fakta dan statistik kecelakaan kerja berdasarkan data resmi BPJS Ketenagakerjaan 2018-2022.
+                </p>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="card-microwave bg-white p-8 rounded-2xl shadow-xl text-center staggered-fade-in">
+                    <img src="https://placehold.co/400x300/ff0000/ffffff?text=Annual+Accidents" alt="Grafik kecelakaan kerja tahunan di Indonesia dari 2018-2022 menunjukkan tren peningkatan safety" class="w-full h-24 object-cover rounded mb-4 image-hover" />
+                    <div class="text-4xl font-bold text-red-600 mb-2 animated-counter">173.000</div>
+                    <div class="text-lg text-gray-700 mb-2">Kecelakaan per Tahun</div>
+                    <div class="text-sm text-gray-500">Rata-rata 2018-2022</div>
+                </div>
+                
+                <div class="card-microwave bg-white p-8 rounded-2xl shadow-xl text-center staggered-fade-in" style="animation-delay: 0.1s;">
+                    <img src="https://placehold.co/400x300/ff0000/ffffff?text=Fatal+Accidents" alt="Infografik kecelakaan fatal kerja tahunan menunjukkan angka kematian akibat kecelakaan" class="w-full h-24 object-cover rounded mb-4 image-hover" />
+                    <div class="text-4xl font-bold text-red-600 mb-2 animated-counter">3.845</div>
+                    <div class="text-lg text-gray-700 mb-2">Kecelakaan Fatal</div>
+                    <div class="text-sm text-gray-500">Rata-rata per tahun</div>
+                </div>
+                
+                <div class="card-microwave bg-white p-8 rounded-2xl shadow-xl text-center staggered-fade-in" style="animation-delay: 0.2s;">
+                    <img src="https://placehold.co/400x300/ff0000/ffffff?text=Economic+Loss" alt="Perhitungan kerugian ekonomi akibat kecelakaan kerja mencapai ratusan triliun rupiah" class="w-full h-24 object-cover rounded mb-4 image-hover" />
+                    <div class="text-4xl font-bold text-red-600 mb-2 animated-counter">Rp 320 T</div>
+                    <div class="text-lg text-gray-700 mb-2">Kerugian Ekonomi</div>
+                    <div class="text-sm text-gray-500">Per tahun (BPJS)</div>
+                </div>
+            </div>
+
+            <!-- Sector Breakdown -->
+            <div class="bg-gradient-to-r from-red-600 to-white p-8 rounded-3xl shadow-2xl text-white">
+                <h3 class="text-2xl font-bold mb-6 text-center">Distribusi Kecelakaan per Sektor</h3>
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="p-6 bg-white/20 rounded-xl text-center">
+                        <img src="https://placehold.co/300x200/ff0000/ffffff?text=Manufacturing+Sectors" alt="Sektor manufaktur sebagai kontributor terbesar kecelakaan kerja dengan 42% kasus" class="w-full h-16 object-cover rounded mb-2 image-hover" />
+                        <div class="text-3xl font-bold mb-1">42%</div>
+                        <div>Manufaktur</div>
+                    </div>
+                    <div class="p-6 bg-white/20 rounded-xl text-center">
+                        <img src="https://placehold.co/300x200/ff0000/ffffff?text=Construction+Sectors" alt="Sektor konstruksi dengan 28% kasus kecelakaan kerja di Indonesia" class="w-full h-16 object-cover rounded mb-2 image-hover" />
+                        <div class="text-3xl font-bold mb-1">28%</div>
+                        <div>Konstruksi</div>
+                    </div>
+                    <div class="p-6 bg-white/20 rounded-xl text-center">
+                        <img src="https://placehold.co/300x200/ff0000/ffffff?text=Mining+Sectors" alt="Sektor pertambangan dengan 15% kasus kecelakaan dan risiko tinggi" class="w-full h-16 object-cover rounded mb-2 image-hover" />
+                        <div class="text-3xl font-bold mb-1">15%</div>
+                        <div>Pertambangan</div>
+                    </div>
+                    <div class="p-6 bg-white/20 rounded-xl text-center">
+                        <img src="https://placehold.co/300x200/ff0000/ffffff?text=Other+Sectors" alt="Sektor lain termasuk pelayanan dengan 15% kasus kecelakaan kerja kumulatif" class="w-full h-16 object-cover rounded mb-2 image-hover" />
+                        <div class="text-3xl font-bold mb-1">15%</div>
+                        <div>Lainnya</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section id="tips" class="py-20 px-4 section-red">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold text-white mb-6">Tips Praktis untuk Karyawan</h2>
+                <p class="text-xl text-white/90 max-w-4xl mx-auto staggered-fade-in" style="animation-delay: 0.2s;">
+                    Tawaran dasar pencegahan kecelakaan kerja yang dapat dilakukan setiap pekerja.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="card-microwave bg-white p-6 rounded-2xl shadow-xl text-center staggered-fade-in">
+                    <div class="w-20 h-20 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-helmet-safety text-white text-3xl"></i>
+                    </div>
+                    <img src="https://placehold.co/400x300/ff0000/ffffff?text=PPE+Usage" alt="Karyawan menggunakan APD lengkap sebagai bentuk perlindungan diri di tempat kerja" class="w-full h-20 object-cover rounded mb-4 image-hover" />
+                    <h3 class="text-lg font-semibold mb-3 text-red-600">Gunakan APD Lengkap</h3>
+                    <p class="text-sm text-gray-700">Pastikan APD sesuai standar dan dalam kondisi prima setiap saat.</p>
+                </div>
+
+                <div class="card-microwave bg-white p-6 rounded-2xl shadow-xl text-center staggered-fade-in" style="animation-delay: 0.1s;">
+                    <div class="w-20 h-20 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-stop-circle text-white text-3xl"></i>
+                    </div>
+                    <img src="https://placehold.co/400x300/ff0000/ffffff?text=Stop+When+Unsafe" alt="Karyawan yang menerapkan Stop When Unsafe dalam situasi berbahaya di tempat kerja" class="w-full h-20 object-cover rounded mb-4 image-hover" />
+                    <h3 class="text-lg font-semibold mb-3 text-red-600">Stop When Unsafe</h3>
+                    <p class="text-sm text-gray-700">Hentikan kerja jika menemukan kondisi berbahaya - safety first!</p>
+                </div>
+
+                <div class="card-microwave bg-white p-6 rounded-2xl shadow-xl text-center staggered-fade-in" style="animation-delay: 0.2s;">
+                    <div class="w-20 h-20 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-phone text-white text-3xl"></i>
+                    </div>
+                    <img src="https://placehold.co/400x300/ff0000/ffffff?text=Report+Incidents" alt="Pelaporan near miss dan insiden kecil sebagai bagian dari budaya safety" class="w-full h-20 object-cover rounded mb-4 image-hover" />
+                    <h3 class="text-lg font-semibold mb-3 text-red-600">Laporkan Secepatnya</h3>
+                    <p class="text-sm text-gray-700">Near miss dan insiden kecil harus segera dilaporkan.</p>
+                </div>
+
+                <div class="card-microwave bg-white p-6 rounded-2xl shadow-xl text-center staggered-fade-in" style="animation-delay: 0.3s;">
+                    <div class="w-20 h-20 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-white text-3xl"></i>
+                    </div>
+                    <img src="https://placehold.co/400x300/ff0000/ffffff?text=Team+Safety" alt="Kerja tim dalam keselamatan dengan mengingatkan rekan kerja untuk tetap aman" class="w-full h-20 object-cover rounded mb-4 image-hover" />
+                    <h3 class="text-lg font-semibold mb-3 text-red-600">Kerja Tim Safety</h3>
+                    <p class="text-sm text-gray-700">Ingatkan sesama pekerja jika melihat perilaku tidak aman.</p>
+                </div>
+            </div>
+
+            <!-- Economic Benefits -->
+            <div class="mt-16 bg-white p-8 rounded-3xl shadow-2xl">
+                <h3 class="text-3xl font-bold mb-8 text-red-600 text-center">Benefits Ekonomi Pencegahan</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="p-4 bg-red-50 rounded-xl text-center">
+                        <div class="text-3xl font-bold text-red-600 mb-2">30%</div>
+                        <div class="text-sm">Pengurangan Biaya Medis</div>
+                    </div>
+                    <div class="p-4 bg-red-50 rounded-xl text-center">
+                        <div class="text-3xl font-bold text-red-600 mb-2">40%</div>
+                        <div class="text-sm">Pengurangan Absenteeism</div>
+                    </div>
+                    <div class="p-4 bg-red-50 rounded-xl text-center">
+                        <div class="text-3xl font-bold text-red-600 mb-2">50%</div>
+                        <div class="text-sm">Pengurangan Biaya Kompensasi</div>
+                    </div>
+                    <div class="p-4 bg-red-50 rounded-xl text-center">
+                        <div class="text-3xl font-bold text-red-600 mb-2">25%</div>
+                        <div class="text-sm">Peningkatan Produktivitas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-red-600 text-white py-12 px-4">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8">
+            <div>
+                <h3 class="text-2xl font-bold mb-4">Kelompok 7</h3>
+                <p class="text-white/80 mb-4">Pencegahan kecelakaan kerja demi bangsa yang lebih aman dan produktif.</p>
+                
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Regulasi Utama</h4>
+                <ul class="space-y-2 text-white/80">
+                    <li>UU No. 1 Tahun 1970</li>
+                    <li>PP No. 50 Tahun 2012</li>
+                    <li>Permenaker Tech 2018</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Kontak Darurat</h4>
+                <ul class="space-y-2 text-white/80">
+                    <li><i class="fas fa-phone mr-2"></i>021-527-8789</li>
+                    <li><i class="fas fa-envelope mr-2"></i>k3@bpjs-tk.go.id</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Sumber Data</h4>
+                <ul class="space-y-2 text-white/80">
+                    <li>BPJS Ketenagakerjaan</li>
+                    <li>Kementerian Ketenagakerjaan</li>
+                    <li>ILO Indonesia</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/20 pt-8 mt-8 text-center">
+            <p class="text-white/80">© 2025 Kelompok7 - Keselamatan untuk Kemajuan Bangsa</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll function
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                const offsetTop = element.offsetTop - 80;
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Animate counters on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target.querySelector('.animated-counter'));
+                }
+            });
+        });
+
+        document.querySelectorAll('#data .card-microwave').forEach(card => {
+            observer.observe(card);
+        });
+
+        function animateCounter(element) {
+            if (!element) return;
+            const target = parseInt(element.dataset.target) || parseInt(element.textContent);
+            const duration = 2000;
+            let current = 0;
+            const increment = target / (duration / 16);
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current).toLocaleString();
+            }, 16);
+        }
+
+        // Progress bar scroll indicator
+        window.addEventListener('scroll', () => {
+            const scrolled = (window.pageYOffset / (document.body.scrollHeight - window.innerHeight)) * 100;
+            document.querySelector('.scroll-progress').style.width = scrolled + '%';
+        });
+
+        // Add animation delays to staggered elements
+        document.addEventListener('DOMContentLoaded', () => {
+            const staggeredElements = document.querySelectorAll('.staggered-fade-in');
+            staggeredElements.forEach((element, index) => {
+                element.style.animationDelay = (index * 0.1) + 's';
+            });
+        });
+    </script>
+</body>
+</html>
+</content>
+</create_file>
